@@ -21,16 +21,11 @@ public class Task1 {
         public String call() throws Exception {
             ArrayList<Integer> arr = new ArrayList<>();
             arr.add(1);
-
             while (true) {
                 int x = arr.getLast() + m - 1;
-                if (x > n) {
-                    if (x - n == 1){break;}
-                    arr.add(x - n);
-                } else {
-                    if (x == 1){break;}
-                    arr.add(x);
-                }
+                if (x > n) {x -= n;} 
+                if (x == 1){break;}
+                arr.add(x);
             }
             
             StringBuilder sb = new StringBuilder();
@@ -42,7 +37,7 @@ public class Task1 {
     }
 
 
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args) {
          if (args.length < 4) {
             System.out.println("Недостаточно аргументов");
             return;
@@ -61,8 +56,12 @@ public class Task1 {
         Future<String> future1 = executor.submit(task1);
         Future<String> future2 = executor.submit(task2);
 
-        System.out.println(future1.get() + future2.get());
-       
-        executor.shutdown();
+        try {
+            System.out.println(future1.get() + future2.get());
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            executor.shutdown();
+        }
     }
 }

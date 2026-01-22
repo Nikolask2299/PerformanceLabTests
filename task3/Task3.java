@@ -19,18 +19,21 @@ public class Task3 {
             return;
         }
 
-        HashMap<Integer, String> values;
+        HashMap<Integer, String> values = new HashMap<>();
         try(FileReader ois = new FileReader(new File(args[0]))) {
             values = parseValues(ois);
+        } catch (FileNotFoundException e) {
+            System.err.println("Файл не найден");
         }
         
         try(FileReader ois = new FileReader(new File(args[1]))) {
             try(FileWriter wrt = new FileWriter(new File(args[2]))) {
                 ParseAndWriteTest(ois, wrt, values);
-            } 
+            }
+        } catch (FileNotFoundException e) {
+            System.err.println("Файл не найден");
         }
     }
-
 
     static class Test implements Serializable {
         private int id;
